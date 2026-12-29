@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ftlc-udf"
+version = "0.1.0"
+description = "Crash-isolated, millisecond-compiled C23 native UDF runner for PyTorch and Apache Arrow powered by rysana-os/ftlc."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [
+    { name = "ThaiLB", email = "johan_luong@icloud.com" },
+]
+keywords = ["ftlc", "udf", "c23", "pytorch", "arrow", "nanoarrow", "shared-memory", "data-engineering"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: C",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Compilers",
+]
+dependencies = []
+
+[project.optional-dependencies]
+torch = ["torch>=2.2", "numpy>=1.26"]
+arrow = ["pyarrow>=15.0"]
+polars = ["polars>=1.0", "pyarrow>=15.0"]
+dev = ["pytest>=8.0", "hypothesis>=6.0"]
+bench = ["torch>=2.2", "numpy>=1.26", "pyarrow>=15.0", "numba>=0.60"]
+all = ["torch>=2.2", "numpy>=1.26", "pyarrow>=15.0", "pytest>=8.0", "hypothesis>=6.0"]
+
+[project.urls]
+Homepage = "https://github.com/thailbfromaod/ftlc-udf"
+Repository = "https://github.com/thailbfromaod/ftlc-udf"
+Issues = "https://github.com/thailbfromaod/ftlc-udf/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/ftlc_udf"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"runtime/ftlc_udf_runtime.h" = "ftlc_udf/_runtime/ftlc_udf_runtime.h"
+"runtime/vendor/nanoarrow" = "ftlc_udf/_runtime/vendor/nanoarrow"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "python/ftlc_udf/**",
+    "runtime/ftlc_udf_runtime.h",
+    "runtime/vendor/nanoarrow/**",
+    "tests/**",
+    "benchmarks/**",
+    "README.md",
+    "LICENSE",
+    "pyproject.toml",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["python"]
