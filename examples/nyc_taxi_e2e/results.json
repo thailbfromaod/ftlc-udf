@@ -1,0 +1,76 @@
+{
+  "env": {
+    "ftlc_udf_version": "0.1.0",
+    "ftlc_udf_file": "/opt/venv/lib/python3.14/site-packages/ftlc_udf/__init__.py",
+    "arch": "aarch64",
+    "kernel": "6.8.0-117-generic",
+    "torch": "2.16.0+cpu",
+    "pyarrow": "27.0.0",
+    "cpus": 2,
+    "torch_threads": 2
+  },
+  "dataset": {
+    "path": "/data/yellow_tripdata_2025-01.parquet",
+    "file_size_mb": 56.42,
+    "total_rows": 3475226,
+    "high_tip_positive_rate": 0.5465,
+    "load_and_sort_s": 0.639
+  },
+  "compile_ms": {
+    "tensor_ftlc": 13.83,
+    "tensor_gcc": 93.37,
+    "arrow_ftlc": 119.31,
+    "arrow_gcc": 3455.69
+  },
+  "head_to_head_500k": {
+    "rows": 500000,
+    "max_abs_diff_vs_python": 2.86102294921875e-06,
+    "max_abs_diff_vs_gcc": 0.0,
+    "max_abs_diff_arrow_vs_tensor": 0.0,
+    "featurize_ms": {
+      "pure_python": 530.42,
+      "ftlc_tensor_guarded_0c": 12.454,
+      "ftlc_tensor_guarded_kernel": 11.584,
+      "ftlc_tensor_fast_0c": 12.434,
+      "ftlc_tensor_fast_kernel": 11.573,
+      "ftlc_tensor_fast_copy": 12.914,
+      "gcc_tensor_fast_0c": 11.639,
+      "gcc_tensor_fast_kernel": 10.699,
+      "ftlc_arrow_map_reader": 14.793
+    },
+    "e2e_500k_without_ftlc": {
+      "featurize_ms": 530.42,
+      "train_ms": 104.98,
+      "total_ms": 635.4,
+      "val_acc": 0.55374,
+      "val_loss": 0.66604
+    },
+    "e2e_500k_with_ftlc": {
+      "featurize_ms": 12.68,
+      "train_ms": 103.85,
+      "total_ms": 116.54,
+      "val_acc": 0.55374,
+      "val_loss": 0.66604
+    }
+  },
+  "full_month_3_47m": {
+    "rows": 3475226,
+    "zone_aligned_chunks": 10,
+    "ftlc_featurize_wall_ms": 95.96,
+    "ftlc_featurize_kernel_ms": 80.17,
+    "ftlc_rows_per_sec": 36217214,
+    "python_featurize_est_ms": 3686.7,
+    "train_epoch_ms": 714.85,
+    "val_acc": 0.62815,
+    "val_loss": 0.63641,
+    "e2e_with_ftlc_ms": 810.81,
+    "e2e_without_ftlc_est_ms": 4401.5
+  },
+  "tuning_ablation": {
+    "torch_threads_1_ms": 140.73,
+    "torch_threads_2_ms": 102.99,
+    "guarded_vs_fast_delta_ms": 0.02,
+    "zero_copy_vs_clone_delta_ms": 0.48
+  },
+  "shm_leaked_files": 0
+}
