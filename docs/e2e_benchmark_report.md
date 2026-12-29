@@ -42,7 +42,6 @@ nerdctl run -d \
   -e MKL_NUM_THREADS=2 \
   -e PYTHONDONTWRITEBYTECODE=1 \
   -e FTLC_UDF_CACHE_DIR=/opt/ftlc_cache \
-  -v /Users/thailb/Documents/Studies/experiment-ftlc-udf:/workspace \
   -w /workspace \
   ubuntu:26.04 sleep infinity
 ```
